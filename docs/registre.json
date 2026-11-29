@@ -27,7 +27,7 @@
       "signalement": {
         "date": "2026-09-28",
         "lien": "https://github.com/satvikmaurya/decoder-bench/issues/3",
-        "statut": "ouvert, sans réponse au 31/10"
+        "statut": "ouvert, sans réponse au 29/11"
       }
     },
     {
@@ -46,7 +46,7 @@
       "signalement": {
         "date": "2026-09-28",
         "lien": "https://github.com/satvikmaurya/decoder-bench/issues/2",
-        "statut": "ouvert, sans réponse au 31/10"
+        "statut": "ouvert, sans réponse au 29/11"
       }
     },
     {
@@ -65,7 +65,7 @@
       "signalement": {
         "date": "2026-09-29",
         "lien": "https://github.com/quantumgizmos/ldpc/pull/116",
-        "statut": "issue d'un tiers (#105) ouverte depuis le 05/08 ; notre commentaire (cause, portée, correctif vérifié) posté le 29/09 ; un tiers corrige osd.hpp seul le 24/10 (PR 112), le plantage lsd_cs passe par osd_dense.hpp et reste ; notre PR 116 ouverte le 31/10, vérifiée sous Linux, sans réponse au 31/10"
+        "statut": "issue d'un tiers (#105) ouverte depuis le 05/08 ; notre commentaire (cause, portée, correctif vérifié) posté le 29/09 ; un tiers corrige osd.hpp seul le 24/10 (PR 112), le plantage lsd_cs passe par osd_dense.hpp et reste ; notre PR 116 ouverte le 31/10, vérifiée sous Linux, sans réponse au 29/11"
       }
     },
     {
@@ -98,7 +98,7 @@
       "signalement": {
         "date": "2026-09-30",
         "lien": "https://github.com/trmue/relay/issues/43",
-        "statut": "corrigé dans relay-bp 0.3.0 (PyPI, 27/11), qui contient la PR https://github.com/trmue/relay/pull/48 écrite par l'auteur (probabilités combinées, a priori plafonnés sous 1/2, biais en tableaux 1-D) ; PR rejouée par nous sous Linux sur c3831ec le 01/11, vérification postée sous la PR, fusionnée le 02/11 ; roue 0.3.0 rejouée le 29/11 sous Linux : plus d'exception, d = 5 fuite d'ancilla 1,23 % (PyMatching 0,85 %), fuite de donnée 1,13 % (0,98 %), rafale 2,80 % (2,54 %), 30 000 tirs chacune ; les neuf décodeurs passent les deux épreuves rapides, relay-bp compris"
+        "statut": "corrigé dans relay-bp 0.3.0 (PyPI, 27/11), qui contient la PR https://github.com/trmue/relay/pull/48 écrite par l'auteur (probabilités combinées, a priori plafonnés sous 1/2, biais en tableaux 1-D) ; PR rejouée par nous sous Linux sur c3831ec le 01/11, vérification postée sous la PR, fusionnée le 02/11 ; roue 0.3.0 rejouée le 29/11 sous Linux : plus d'exception, d = 5 fuite d'ancilla 1,23 % (PyMatching 0,85 %), fuite de donnée 1,13 % (0,98 %), rafale 2,80 % (2,54 %), 30 000 tirs chacune ; les neuf décodeurs passent les deux épreuves rapides, relay-bp compris ; issue #43 fermée par nous le 29/11 avec ces chiffres : https://github.com/trmue/relay/issues/43#issuecomment-7258776773"
       }
     },
     {
@@ -136,7 +136,7 @@
       "signalement": {
         "date": "2026-09-30",
         "lien": "https://github.com/trmue/relay/issues/43",
-        "statut": "corrigé dans relay-bp 0.3.0 (PyPI, 27/11) pour l'usage par stim et sinter : from_dem plafonne les a priori sous 1/2 (PR https://github.com/trmue/relay/pull/48, écrite par l'auteur) ; le cœur appelé directement avec des a priori de 1/2 garde par défaut sa décision (même empreinte que 0.2.2), le plancher optionnel min_log_prior_ratio = 4e−5 résout l'exemple minimal ; rejoué sur la roue 0.3.0 le 29/11 sous Linux, comme sur c3831ec le 01/11"
+        "statut": "corrigé dans relay-bp 0.3.0 (PyPI, 27/11) pour l'usage par stim et sinter : from_dem plafonne les a priori sous 1/2 (PR https://github.com/trmue/relay/pull/48, écrite par l'auteur) ; le cœur appelé directement avec des a priori de 1/2 garde par défaut sa décision (même empreinte que 0.2.2), le plancher optionnel min_log_prior_ratio = 4e−5 résout l'exemple minimal ; rejoué sur la roue 0.3.0 le 29/11 sous Linux, comme sur c3831ec le 01/11 ; issue #43 fermée par nous le 29/11 avec ces chiffres : https://github.com/trmue/relay/issues/43#issuecomment-7258776773"
       }
     },
     {
@@ -166,7 +166,7 @@
       "signalement": {
         "date": "2026-10-01",
         "lien": "https://github.com/trmue/relay/issues/43",
-        "statut": "corrigé dans relay-bp 0.3.0 (PyPI, 27/11), qui contient la PR https://github.com/trmue/relay/pull/48 écrite par l'auteur (plafond sous 1/2 sur les deux chemins de from_dem) ; roue 0.3.0 rejouée le 29/11 sous Linux : plus aucune colonne à 1/2 ; fuite d'ancilla 0/60 (graine 6) et 0/30 (graine 5), aucun échec de convergence ; fuite de donnée 1/60 (graine 7), un seul tir non convergé, identique avec notre propre plafond, donc pas ce défaut ; en 0.2.2 : 18/60, 14/30 et 42/60, tous les tirs non convergés"
+        "statut": "corrigé dans relay-bp 0.3.0 (PyPI, 27/11), qui contient la PR https://github.com/trmue/relay/pull/48 écrite par l'auteur (plafond sous 1/2 sur les deux chemins de from_dem) ; roue 0.3.0 rejouée le 29/11 sous Linux : plus aucune colonne à 1/2 ; fuite d'ancilla 0/60 (graine 6) et 0/30 (graine 5), aucun échec de convergence ; fuite de donnée 1/60 (graine 7), un seul tir non convergé, identique avec notre propre plafond, donc pas ce défaut ; en 0.2.2 : 18/60, 14/30 et 42/60, tous les tirs non convergés ; issue #43 fermée par nous le 29/11 avec ces chiffres : https://github.com/trmue/relay/issues/43#issuecomment-7258776773"
       }
     },
     {
@@ -207,7 +207,7 @@
       "signalement": {
         "date": "2026-10-01",
         "lien": "https://github.com/quantumlib/Stim/issues/1116",
-        "statut": "issue #1116 ouverte le 01/10, compléments XZZX (01/10) et mémoire Z (31/10) postés, sans réponse au 31/10 ; offre de PR retirée le 31/10, CONTRIBUTING.md excluant le code généré par IA ; la fonction est inchangée sur main au 31/10"
+        "statut": "issue #1116 ouverte le 01/10, compléments XZZX (01/10) et mémoire Z (31/10) postés, sans réponse au 29/11 ; offre de PR retirée le 31/10, CONTRIBUTING.md excluant le code généré par IA ; la fonction est inchangée sur main au 29/11 (dernière modification le 31/01/2025)"
       }
     },
     {
