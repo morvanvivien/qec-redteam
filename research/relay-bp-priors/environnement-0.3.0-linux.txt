@@ -1,0 +1,21 @@
+relay-bp 0.3.0, the PyPI release of 27/11/2026 that contains trmue/relay PR 48, replayed on 29/11/2026.
+Workflow "linux measurement" of https://github.com/morvanvivien/qec-redteam (ubuntu-latest, 4 cores, Python 3.11.18), commit 10031191f25d2b84c3f51c63b7c1a246c47568eb.
+The workflow installs requirements-decoders.txt (relay-bp 0.2.2), then each command starts with
+    python -m pip install --no-deps relay-bp==0.3.0
+so the environment.txt of each run still lists 0.2.2: the version actually used is the one printed at the top of output.txt, relay-bp==0.3.0 (manylinux wheel from PyPI), with
+    beliefmatching 0.2.0, numpy 2.2.6, PyMatching 2.4.0, scipy 1.17.1, sinter 1.16.0, stim 1.16.0
+    (robustness check: also ldpc 2.4.1, mwpf 0.2.12, fusion_blossom 0.2.13, stimbposd 0.2.0, tesseract_decoder 0.1.1.dev20260822020007)
+and "clamp_priors present: True" for relay_bp.stim.sinter.check_matrices.
+
+Runs (one per command):
+    results-repro_crash-0.3.0.txt, results-repro_half_prior-0.3.0.txt     https://github.com/morvanvivien/qec-redteam/actions/runs/46279939897
+    results-measure_effect-d5-0.3.0.txt (fuite ancilla 1r)                 https://github.com/morvanvivien/qec-redteam/actions/runs/46279937053
+    results-measure_effect-d5-0.3.0.txt (fuite donnée centrale)            https://github.com/morvanvivien/qec-redteam/actions/runs/46279930242
+    results-measure_effect-d5-rafale-0.3.0.txt                             https://github.com/morvanvivien/qec-redteam/actions/runs/46279926921
+    results-gross_half_prior-ancilla-s6-0.3.0.txt                          https://github.com/morvanvivien/qec-redteam/actions/runs/46279923357
+    results-gross_half_prior-donnee-s7-0.3.0.txt                           https://github.com/morvanvivien/qec-redteam/actions/runs/46279933779
+    results-gross_half_prior-pilot-0.3.0.txt (seed 5, 30 shots)            https://github.com/morvanvivien/qec-redteam/actions/runs/46279919869
+    docs/brique-2/robustness_quick_9_decodeurs-relay-0.3.0.txt             https://github.com/morvanvivien/qec-redteam/actions/runs/46280020070
+
+Commands: those of verify-pr-48.yml and verify-pr-48-burst.yml, unchanged, plus
+    cd contrib/robustness_quick && PYTHONPATH=../.. python check_all_decoders.py

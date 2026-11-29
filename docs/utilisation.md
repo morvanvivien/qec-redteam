@@ -32,7 +32,7 @@ La première mesure, sur les mêmes tirs, le taux de Monte Carlo et le taux par 
 
 ## Brique 2 : bruit réel contre bruit nominal
 
-Décodeurs publics en plus (Linux ; relay-bp et tesseract-decoder n'ont pas de roue Windows, et tesseract-decoder pas de roue cp314 : Python 3.11 à 3.13 sous Linux). Sous Windows, installer les sept autres (`ldpc`, `stimbposd`, `mwpf`, `fusion-blossom`, `scipy`, et `beliefmatching` avec `--no-deps`, sa borne numpy excluant Python 3.14) ; relay-bp se compile depuis sa sdist avec rustup (chaîne GNU, sans MSVC) et maturin (voir `research/relay-bp-priors/environnement-core-fix-windows.txt`) ; la suite de tests saute les tests des décodeurs absents au lieu d'échouer :
+Décodeurs publics en plus (Linux ; relay-bp 0.2.2, la version de ce banc, et tesseract-decoder n'ont pas de roue Windows (relay-bp 0.3.0, sorti le 27/11/2026, en a une), et tesseract-decoder pas de roue cp314 : Python 3.11 à 3.13 sous Linux). Sous Windows, installer les sept autres (`ldpc`, `stimbposd`, `mwpf`, `fusion-blossom`, `scipy`, et `beliefmatching` avec `--no-deps`, sa borne numpy excluant Python 3.14) ; relay-bp se compile depuis sa sdist avec rustup (chaîne GNU, sans MSVC) et maturin (voir `research/relay-bp-priors/environnement-core-fix-windows.txt`) ; la suite de tests saute les tests des décodeurs absents au lieu d'échouer :
 
 ```
 .venv/bin/pip install -r requirements-decoders.txt

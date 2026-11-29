@@ -1,0 +1,9 @@
+beliefmatching  E1 pass                                                         E2 pass
+bplsd           E1 pass                                                         E2 pass
+bposd           E1 pass                                                         E2 pass
+fusion-blossom  E1 pass                                                         E2 pass
+mwpf            E1 pass                                                         E2 pass
+pymatching      E1 pass                                                         E2 pass
+relay-bp        E1 pass                                                         E2 pass
+stimbposd       E1 pass                                                         E2 pass
+tesseract       E1 pass                                                         E2 pass

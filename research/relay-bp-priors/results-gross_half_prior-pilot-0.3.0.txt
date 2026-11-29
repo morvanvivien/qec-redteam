@@ -1,0 +1,4 @@
+gross code p=0.003 « fuite ancilla » (ancilla 144 rendue aléatoire au round 6), graine 5, 30 tirs, colonnes à 1/2 : 0
+  informed  erreurs 0/30 = 0.000 [0.000, 0.114], échecs de convergence 0, itérations médiane 521 max 3647, secondes par tir médiane 0.92 max 6.46
+  clamped   erreurs 0/30 = 0.000 [0.000, 0.114], échecs de convergence 0, itérations médiane 521 max 3647, secondes par tir médiane 0.93 max 6.51
+  tuned     erreurs 0/30 = 0.000 [0.000, 0.114], échecs de convergence 0, itérations médiane 258 max 3403, secondes par tir médiane 0.46 max 6.03

@@ -1,0 +1,4 @@
+gross code p=0.003 « fuite donnée centrale » (qubit 0 rendu aléatoire au round 6), graine 7, 60 tirs, colonnes à 1/2 : 0
+  informed  erreurs 1/60 = 0.017 [0.003, 0.089], échecs de convergence 1, itérations médiane 469 max 3680, secondes par tir médiane 1.09 max 8.46
+  clamped   erreurs 1/60 = 0.017 [0.003, 0.089], échecs de convergence 1, itérations médiane 469 max 3680, secondes par tir médiane 1.08 max 8.45
+  tuned     erreurs 0/60 = 0.000 [0.000, 0.060], échecs de convergence 0, itérations médiane 280 max 3605, secondes par tir médiane 0.65 max 8.36

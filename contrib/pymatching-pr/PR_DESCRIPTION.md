@@ -8,6 +8,6 @@ Leakage-aware or recalibrated detector error models can contain mechanisms with 
 2. `Matching.from_detector_error_model` builds and decodes it, decoding is deterministic, and the empty syndrome predicts no flip;
 3. on shots from that circuit, decoding with the true DEM is not significantly worse than with the nominal DEM (exact one-sided sign test on discordant shots, alpha = 1e-3).
 
-Needs only stim, numpy and pymatching; fixed seed; no network or file access; runs in under a second. PyMatching 2.4.0 passes. The same checks fail on relay-bp 0.2.2 (trmue/relay#43), which is the kind of regression they are meant to catch.
+Needs only stim, numpy and pymatching; fixed seed; no network or file access; runs in under a second. PyMatching 2.4.0 passes. The same checks fail on relay-bp 0.2.2 (trmue/relay#43), which is the kind of regression they are meant to catch; they pass on relay-bp 0.3.0, which fixes it.
 
 Happy to rename, move or resize anything to fit your conventions.
