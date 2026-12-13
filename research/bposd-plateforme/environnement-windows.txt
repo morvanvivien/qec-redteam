@@ -1,0 +1,8 @@
+MINGW64_NT-10.0-19045 host 3.6.7-fb42d713.x86_64 2026-03-29 11:44 UTC x86_64 Msys
+6
+Python 3.14.7
+ldpc==2.4.1
+numpy==2.5.3
+PyMatching==2.4.0
+scipy==1.18.1
+stim==1.16.0

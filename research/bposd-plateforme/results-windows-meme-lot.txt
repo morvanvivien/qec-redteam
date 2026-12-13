@@ -1,0 +1,19 @@
+$ python research/bposd-plateforme/same_lot.py --load lot-sN.npz --against research/bposd-plateforme/wrong-sN-linux.npz   (N = 31, 32, 33 ; lots drawn by Linux run 49129455279 of the linux measurement workflow)
+nominal — d=5 p=0.002 basis z — 40000 shots, seed 31
+  lot sha256[:16]: dets c4c67b943360112b, obs 9d71b7986261b149
+  pymatching     163 errors, 4.075e-03 [3.497e-03, 4.749e-03], failures sha256[:16] 1f0f97547bb263e4
+  bposd          173 errors, 4.325e-03 [3.728e-03, 5.017e-03], failures sha256[:16] 8df3b0821aceb2a7 | bposd/pymatching = 1.06 [0.92, 1.22], McNemar p = 4.6e-01
+  pymatching   vs wrong-s31-linux.npz: 0 shots differ
+  bposd        vs wrong-s31-linux.npz: 1 shots differ (here 0 failures, there 1)
+nominal — d=5 p=0.002 basis z — 40000 shots, seed 32
+  lot sha256[:16]: dets 67a796a947b63b64, obs b8ed4908f01a3362
+  pymatching     152 errors, 3.800e-03 [3.243e-03, 4.452e-03], failures sha256[:16] 8ce451a0a2d583fc
+  bposd          158 errors, 3.950e-03 [3.381e-03, 4.614e-03], failures sha256[:16] 5a5aae49ea1df132 | bposd/pymatching = 1.04 [0.89, 1.22], McNemar p = 6.8e-01
+  pymatching   vs wrong-s32-linux.npz: 0 shots differ
+  bposd        vs wrong-s32-linux.npz: 4 shots differ (here 3 failures, there 1)
+nominal — d=5 p=0.002 basis z — 40000 shots, seed 33
+  lot sha256[:16]: dets ffe7898fefe00be2, obs 9d727d78d05c7f57
+  pymatching     169 errors, 4.225e-03 [3.635e-03, 4.910e-03], failures sha256[:16] 612dfdaa4a01947f
+  bposd          129 errors, 3.225e-03 [2.715e-03, 3.830e-03], failures sha256[:16] 17f1a9403de62a09 | bposd/pymatching = 0.76 [0.65, 0.90], McNemar p = 1.5e-03
+  pymatching   vs wrong-s33-linux.npz: 0 shots differ
+  bposd        vs wrong-s33-linux.npz: 0 shots differ

@@ -9,7 +9,7 @@ the other machine (`--load`). Identical per-shot results on both machines mean
 the decoders behave the same and the gap came from the shots.
 
     python research/bposd-plateforme/same_lot.py --seed 31 --save lot-s31.npz
-    python research/bposd-plateforme/same_lot.py --load lot-s31.npz
+    python research/bposd-plateforme/same_lot.py --load lot-s31.npz --against wrong-s31-linux.npz
 """
 
 import argparse
@@ -74,6 +74,7 @@ def main(argv: list[str] | None = None) -> None:
     group.add_argument("--save", type=Path, help="draw the lot here, save it, decode it")
     group.add_argument("--load", type=Path, help="decode a lot saved by --save")
     parser.add_argument("--wrong", type=Path, help="also save the per-shot failure vectors (.npz)")
+    parser.add_argument("--against", type=Path, help="failure vectors saved by --wrong on another machine")
     args = parser.parse_args(argv)
 
     if args.save:
@@ -111,6 +112,13 @@ def main(argv: list[str] | None = None) -> None:
         print(line, flush=True)
     if args.wrong:
         np.savez_compressed(args.wrong, **{name: np.packbits(w) for name, w in wrong.items()})
+    if args.against:
+        with np.load(args.against) as other:
+            for name in DECODERS:
+                theirs = np.unpackbits(other[name], count=shots).astype(bool)
+                differ = np.flatnonzero(theirs != wrong[name])
+                print(f"  {name:12s} vs {args.against.name}: {differ.size} shots differ"
+                      + (f" (here {int(wrong[name][differ].sum())} failures, there {int(theirs[differ].sum())})" if differ.size else ""))
 
 
 if __name__ == "__main__":

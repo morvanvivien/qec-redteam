@@ -11,8 +11,8 @@ Tout ce que nous avons examiné y figure, y compris ce qui s'est révélé faux 
 | Choix documentés par l'auteur | 1 | Ressemblait à un défaut ; la documentation de l'auteur le décrit comme un choix voulu. Seule sa conséquence est à nous. |
 | Profils mesurés (pas des défauts) | 5 | Comportement mesuré qui n'est pas un défaut (sensibilité, latence, classement) : il décrit le décodeur, il ne l'accuse pas. |
 | Ce qui tient | 1 | Épreuve passée : rien d'anormal sous le bruit testé. |
-| Pistes ouvertes | 2 | Observation non expliquée, à examiner avant toute conclusion. |
-| Faux positifs et pistes écartées | 5 | Hypothèse ou piste écartée par la mesure. Gardée ici pour montrer ce qui a été vérifié, pas seulement ce qui a été trouvé. |
+| Pistes ouvertes | 1 | Observation non expliquée, à examiner avant toute conclusion. |
+| Faux positifs et pistes écartées | 6 | Hypothèse ou piste écartée par la mesure. Gardée ici pour montrer ce qui a été vérifié, pas seulement ce qui a été trouvé. |
 | Nos erreurs de méthode, corrigées avant publication | 3 | Erreur de notre propre méthode, repérée et corrigée avant toute publication. |
 
 ## Défauts confirmés
@@ -146,14 +146,6 @@ Tout ce que nous avons examiné y figure, y compris ce qui s'est révélé faux 
 - **Preuves :** [brique-2-resultats.md](brique-2-resultats.md), [d5_r5_p0.002_z_biais_s20260929_windows.csv](brique-2/d5_r5_p0.002_z_biais_s20260929_windows.csv), [aretes.py](../research/biais-memoire-z/aretes.py), [results-aretes.txt](../research/biais-memoire-z/results-aretes.txt), [results-hybride.txt](../research/biais-memoire-z/results-hybride.txt)
 - **Rejouer :** `python research/biais-memoire-z/aretes.py --test --seeds 11 12 13 --shots 300000`
 
-### QEC-2026-023 — BP+OSD un peu meilleur face à PyMatching sous Windows que sous Linux, au nominal, d = 5
-
-- **Cible :** ldpc BpOsdDecoder (BP+OSD osd_cs ordre 10), comparé à PyMatching (ldpc 2.4.1 ; Windows (numpy 2.5.4, scipy 1.18.1) contre Linux (septembre, scipy 1.17.1))
-- **Date :** 2026-10-13
-- **Constat :** Duels d = 5, p = 0,002, mémoire Z, bruit nominal, 40 000 tirs appariés par graine : BP+OSD / PyMatching = 0,87 [0,77 ; 0,99], 0,81 [0,71 ; 0,92] et 0,96 [0,83 ; 1,11] sous Windows (graines 31 à 33, 13/10), contre 1,07 [0,93 ; 1,23] et 1,03 [0,88 ; 1,20] sous Linux en septembre (graines 31 et 32). Les tirs diffèrent d'une machine à l'autre (graines stim non portables), ce qui n'explique pas un décalage systématique ; les intervalles se touchent à peine et les comptes Linux sont perdus (QEC-2026-021), donc l'écart peut être un hasard. Causes possibles non vérifiées : ordre des colonnes de la matrice de contrôle (scipy), arrondis de BP différents entre compilateurs. Sous diaphonie ZZ, les deux plateformes concordent (2,2 à 2,7). À trancher par un même lot de syndromes décodé sur les deux machines.
-- **Preuves :** [brique-2-resultats.md](brique-2-resultats.md), [results-d5-s31-windows.txt](../research/duel-d5/results-d5-s31-windows.txt), [results-d5-s32-windows.txt](../research/duel-d5/results-d5-s32-windows.txt), [results-d5-s33-windows.txt](../research/duel-d5/results-d5-s33-windows.txt)
-- **Rejouer :** `python -m redteam.duel --distance 5 --p 0.002 --scenario nominal --decoders pymatching bposd --shots 40000 --seed 31`
-
 ## Faux positifs et pistes écartées
 
 ### QEC-2026-010 — « Le dédoublonnage est un défaut caché »
@@ -193,6 +185,14 @@ Tout ce que nous avons examiné y figure, y compris ce qui s'est révélé faux 
 - **Constat :** d = 5, η = 1000, mêmes tirs : BP+LSD 0,229 % contre BP+OSD (ordre 10) 0,180 % sur 300 000 tirs, alors que les deux sont à égalité sur le code ordinaire (0,824 % et 0,816 %). Graine 21, 100 000 tirs : lsd_0 ordre 0, lsd_e ordre 2 et lsd_e ordre 4 donnent 1,11, 1,12 et 1,16 fois PyMatching. Pas encore établi : rôle des paramètres BP communs (min-sum, 100 itérations), comparaison avec lsd_cs ordre 0. Aucune conclusion tant que la documentation de l'auteur n'a pas été relue. Expliqué le même jour (graine 21, 100 000 tirs, même BP) : BP+OSD d'ordre 0 fait 248 erreurs, BP+LSD lsd_0 244, BP+OSD osd_cs ordre 10 187. BP+LSD se comporte comme BP+OSD d'ordre 0, ce qu'il est censé reproduire par grappe ; le gain vient de la recherche globale d'ordre 10 d'OSD, que l'ordre par grappe de LSD ne remplace pas sur ce code (lsd_e 2 et 4 n'aident pas, 4 bits par pas aggrave : 289). Pas un défaut.
 - **Preuves :** [lsd_order.py](../research/xzzx-sweep/lsd_order.py), [results-lsd-order-s21.txt](../research/xzzx-sweep/results-lsd-order-s21.txt), [results-d5-eta1000.txt](../research/xzzx-sweep/results-d5-eta1000.txt), [lsd_vs_osd.py](../research/xzzx-sweep/lsd_vs_osd.py), [results-lsd-vs-osd-s21.txt](../research/xzzx-sweep/results-lsd-vs-osd-s21.txt)
 - **Rejouer :** `.venv/bin/python research/xzzx-sweep/lsd_vs_osd.py --shots 100000`
+
+### QEC-2026-023 — Fausse piste : l'écart de BP+OSD entre Windows et Linux venait des tirs, pas des machines
+
+- **Cible :** ldpc BpOsdDecoder (BP+OSD osd_cs ordre 10), comparé à PyMatching (ldpc 2.4.1, PyMatching 2.4.0, stim 1.16.0 ; Windows (Python 3.14, numpy 2.5.3, scipy 1.18.1) et Linux (GitHub Actions, Python 3.11, numpy 2.2.6, scipy 1.17.1))
+- **Date :** 2026-10-13
+- **Constat :** Duels d = 5, p = 0,002, mémoire Z, bruit nominal, 40 000 tirs appariés par graine : BP+OSD / PyMatching valait 0,87, 0,81 et 0,96 sous Windows (graines 31 à 33, 13/10) contre 1,07 et 1,03 sous Linux en septembre (graines 31 et 32). Rejeu Linux le 13/12 (GitHub Actions) : septembre revient au tir près (1,07 [0,93 ; 1,23] et 1,03 [0,88 ; 1,20]) et la graine 33, jamais passée sous Linux, donne 0,76 [0,65 ; 0,90] : sur une seule machine, le rapport va déjà de 0,76 à 1,07 selon la graine. Cause de l'écart : stim ne tire pas les mêmes tirs pour une même graine sur les deux machines. Les trois lots Linux, décodés tels quels sous Windows : PyMatching échoue sur exactement les mêmes tirs, BP+OSD diffère sur 1, 4 et 0 tirs sur 40 000 (5 sur 120 000), soit au plus 0,01 sur le rapport. Ces 5 tirs sont la seule trace d'un effet de plateforme, bien trop peu pour un écart de 0,1 à 0,2. Sous diaphonie ZZ, Linux confirme octobre (2,21 à 2,38 contre 2,33 à 2,71).
+- **Preuves :** [README.md](../research/bposd-plateforme/README.md), [results-linux.txt](../research/bposd-plateforme/results-linux.txt), [results-windows-meme-lot.txt](../research/bposd-plateforme/results-windows-meme-lot.txt), [environnement-linux.txt](../research/bposd-plateforme/environnement-linux.txt), [environnement-windows.txt](../research/bposd-plateforme/environnement-windows.txt), [results-d5-s31-windows.txt](../research/duel-d5/results-d5-s31-windows.txt), [results-d5-s32-windows.txt](../research/duel-d5/results-d5-s32-windows.txt), [results-d5-s33-windows.txt](../research/duel-d5/results-d5-s33-windows.txt)
+- **Rejouer :** `python research/bposd-plateforme/same_lot.py --seed 31 --save lot-s31.npz --wrong wrong-s31.npz (Linux), puis --load lot-s31.npz --against research/bposd-plateforme/wrong-s31-linux.npz sur l'autre machine`
 
 ## Nos erreurs de méthode, corrigées avant publication
 
